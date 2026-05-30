@@ -5,6 +5,14 @@ A premium, all-in-one desktop utility designed for gamers and developers. This a
 
 ---
 
+## 📸 Interface Preview
+
+| 🖥️ Desktop Application (Tkinter GUI) | 🌐 Web Multimedia Hub (VLC Slideshow Player) |
+| --- | --- |
+| ![Desktop UI](desktop_app_showcase.png) | ![Web Hub UI](web_player_showcase.png) |
+
+---
+
 ## ✨ Features
 
 ### 🎥 1. Diaporama VLC & Streaming Archives (Virtual Media Hub)
