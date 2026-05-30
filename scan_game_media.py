@@ -498,6 +498,7 @@ HTML_PLAYER_TEMPLATE = """<!DOCTYPE html>
                 <div class="player-nav-controls">
                     <button class="btn" id="btn-prev" title="Média Précédent">⏮️ Précédent</button>
                     <button class="btn" id="btn-play-pause" title="Play / Pause">⏸️ Pause</button>
+                    <button class="btn" id="btn-toggle-loop" title="Boucler la vidéo en continu">🔁 Boucler</button>
                     <button class="btn" id="btn-next" title="Média Suivant">Suivant ⏭️</button>
                 </div>
                 
@@ -530,6 +531,7 @@ HTML_PLAYER_TEMPLATE = """<!DOCTYPE html>
         let countdownTimer = null;
         let imageDuration = 5000;
         let secondsLeft = 5;
+        let isLoopActive = false;
 
         const videoExtensions = ['.mp4', '.webm', '.mkv', '.avi', '.ogv', '.wmv', '.flv'];
         const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.tga', '.dds'];
@@ -574,6 +576,7 @@ HTML_PLAYER_TEMPLATE = """<!DOCTYPE html>
             document.getElementById('btn-play-all').addEventListener('click', startFullDiaporama);
             document.getElementById('btn-welcome-start').addEventListener('click', () => selectFile(0));
             document.getElementById('btn-toggle-diaporama').addEventListener('click', toggleDiaporamaMode);
+            document.getElementById('btn-toggle-loop').addEventListener('click', toggleVideoLoop);
             
             document.getElementById('slide-duration').addEventListener('change', (e) => {
                 imageDuration = parseInt(e.target.value);
@@ -685,6 +688,7 @@ HTML_PLAYER_TEMPLATE = """<!DOCTYPE html>
                 video.src = sourceUrl;
                 video.controls = true;
                 video.autoplay = true;
+                video.loop = isLoopActive;
                 
                 video.addEventListener('ended', () => {
                     if (isDiaporamaActive) {
@@ -785,6 +789,22 @@ HTML_PLAYER_TEMPLATE = """<!DOCTYPE html>
             } else {
                 btn.classList.remove('btn-active');
                 banner.style.display = 'none';
+            }
+        }
+
+        function toggleVideoLoop() {
+            isLoopActive = !isLoopActive;
+            const btn = document.getElementById('btn-toggle-loop');
+            const video = document.querySelector('video');
+            
+            if (isLoopActive) {
+                btn.classList.add('btn-active');
+                btn.textContent = "🔁 Boucle : On";
+                if (video) video.loop = true;
+            } else {
+                btn.classList.remove('btn-active');
+                btn.textContent = "🔁 Boucler";
+                if (video) video.loop = false;
             }
         }
 
